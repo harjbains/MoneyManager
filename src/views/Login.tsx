@@ -15,7 +15,7 @@ export function Login() {
   }
   return (
     <form className="login card" onSubmit={submit}>
-      <h1>Ledger</h1>
+      <h1>MoneyManager</h1>
       <label>Email<input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required /></label>
       <label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></label>
       <button className="primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>

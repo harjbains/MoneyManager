@@ -68,7 +68,7 @@ export default function App() {
   const data = { txns, weeks, days, props, tenancies, compliance, pension, opening, reload: load }
   return (
     <div className="app">
-      <header><h1>Ledger</h1><button className="link" onClick={() => supabase.auth.signOut()}>Sign out</button></header>
+      <header><h1>MoneyManager</h1><button className="link" onClick={() => supabase.auth.signOut()}>Sign out</button></header>
       {error && <p className="error">{error}</p>}
       <main>
         {tab === 'month' && <Month {...data} />}
