@@ -1,7 +1,9 @@
 import { createClient } from '@supabase/supabase-js'
 
-const url = import.meta.env.VITE_SUPABASE_URL as string
-const key = import.meta.env.VITE_SUPABASE_KEY as string
+// The project URL and publishable key are public by design (every table needs a signed-in owner),
+// so they are safe as defaults. Environment variables override them.
+const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || 'https://ixhxsylbdscfapmsjhlb.supabase.co'
+const key = (import.meta.env.VITE_SUPABASE_KEY as string | undefined) || 'sb_publishable_JBlVdOh59UhN0MNbvvibAg_So1n4Myz'
 export const supabase = createClient(url, key)
 
 export interface Txn { id: string; txn_date: string; amount: number; direction: 'in' | 'out'; source: string; category: string; property_id: string | null; status: 'planned' | 'actual'; note: string }
