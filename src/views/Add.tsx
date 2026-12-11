@@ -25,7 +25,7 @@ export function Add({ props, done, reload }: { props: Property[]; done: () => vo
 
   function pickSource(s: string) { setSource(s); setCategory(CATS[s][0]) }
 
-  async function save(e: React.FormEvent) {
+  async function save(e: React.FormEvent, another = false) {
     e.preventDefault()
     const a = Number(amount)
     if (!(a > 0)) { setMsg('Enter an amount above zero'); return }
@@ -36,7 +36,8 @@ export function Add({ props, done, reload }: { props: Property[]; done: () => vo
     })
     setBusy(false)
     if (error) { setMsg(error.message); return }
-    await reload(); done()
+    await reload()
+    if (another) { setAmount(''); setNote(''); setMsg('Saved. Add the next one.') } else done()
   }
 
   return (
@@ -47,15 +48,13 @@ export function Add({ props, done, reload }: { props: Property[]; done: () => vo
       </div>
       <label>Amount (£)<input inputMode="decimal" value={amount} onChange={e => setAmount(e.target.value)} placeholder="0.00" autoFocus /></label>
       <label>Date<input type="date" value={date} onChange={e => setDate(e.target.value)} /></label>
-      <label>What is it for
-        <select value={source} onChange={e => pickSource(e.target.value)}>
-          <option value="household">Household</option><option value="uber">Uber</option><option value="property">Property</option>
-          <option value="pension">Pension</option><option value="tax">Tax</option><option value="other">Other</option>
-        </select>
-      </label>
-      <label>Category
-        <select value={category} onChange={e => setCategory(e.target.value)}>{CATS[source].map(c => <option key={c}>{c}</option>)}</select>
-      </label>
+      <div className="field"><span className="lbl">What is it for</span>
+        <div className="pills">{[['household', 'Household'], ['uber', 'Uber'], ['property', 'Property'], ['pension', 'Pension'], ['tax', 'Tax'], ['other', 'Other']].map(([k, l]) => (
+          <button type="button" key={k} className={source === k ? 'on' : ''} onClick={() => pickSource(k)}>{l}</button>))}</div>
+      </div>
+      <div className="field"><span className="lbl">Category</span>
+        <div className="pills">{CATS[source].map(c => <button type="button" key={c} className={category === c ? 'on' : ''} onClick={() => setCategory(c)}>{c}</button>)}</div>
+      </div>
       {source === 'property' && (
         <label>Property
           <select value={propertyId} onChange={e => setPropertyId(e.target.value)}><option value="">All / not specific</option>{props.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
@@ -67,7 +66,8 @@ export function Add({ props, done, reload }: { props: Property[]; done: () => vo
       </div>
       <label>Note<input value={note} onChange={e => setNote(e.target.value)} /></label>
       <button className="primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
-      {msg && <p className="error">{msg}</p>}
+      <button type="button" disabled={busy} onClick={e => save(e as unknown as React.FormEvent, true)}>Save and add another</button>
+      {msg && <p className={msg.startsWith('Saved') ? 'in' : 'error'}>{msg}</p>}
     </form>
   )
 }

@@ -13,6 +13,7 @@ import { num } from './supabase'
 import { RATES } from './tax'
 
 type Tab = 'month' | 'add' | 'tax' | 'uber' | 'props' | 'submit'
+const ICONS: Record<Tab, string> = { month: '£', add: '＋', tax: '％', uber: '🚗', props: '🏠', submit: '⬆' }
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null)
@@ -71,7 +72,7 @@ export default function App() {
       <header><h1>MoneyManager</h1><button className="link" onClick={() => supabase.auth.signOut()}>Sign out</button></header>
       {error && <p className="error">{error}</p>}
       <main>
-        {tab === 'month' && <Month {...data} />}
+        {tab === 'month' && <Month {...data} goAdd={() => setTab('add')} />}
         {tab === 'add' && <Add {...data} done={() => setTab('month')} />}
         {tab === 'tax' && <Tax key={pension ? `${pension.gross_pension}-${pension.tax_deducted}` : 'none'} {...data} />}
         {tab === 'uber' && <Uber {...data} />}
@@ -79,8 +80,8 @@ export default function App() {
         {tab === 'submit' && <Submit {...data} />}
       </main>
       <nav>
-        {([['month', 'Month'], ['add', 'Add'], ['tax', 'Tax'], ['uber', 'Uber'], ['props', 'Property'], ['submit', 'Submit']] as [Tab, string][]).map(([k, l]) => (
-          <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>
+        {([['month', 'Money'], ['add', 'Add'], ['tax', 'Tax'], ['uber', 'Uber'], ['props', 'Property'], ['submit', 'Submit']] as [Tab, string][]).map(([k, l]) => (
+          <button key={k} className={tab === k ? 'on' : ''} onClick={() => { setTab(k); window.scrollTo(0, 0) }}><span className="ico">{ICONS[k]}</span>{l}</button>
         ))}
       </nav>
     </div>

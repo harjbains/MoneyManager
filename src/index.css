@@ -28,3 +28,18 @@ nav button { font-size:13px; padding:4px; }
 .chip.ok { color:var(--in); } .chip.soon { color:#a86b00; border-color:#e8c766; } .chip.overdue, .chip.missing { color:var(--out); border-color:var(--out); }
 details summary { cursor:pointer; padding:8px 0; color:var(--accent); }
 .mono { font-variant-numeric: tabular-nums; }
+nav button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } nav .ico { font-size:18px; line-height:1; }
+.monthbar button:not(.link) { width:48px; font-size:22px; } .center-col { display:flex; flex-direction:column; align-items:center; }
+.hero .figure { font-size:48px; line-height:1.1; } .hero .mid { font-size:22px; font-weight:600; }
+.tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .tile { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-weight:600; }
+details.card summary { padding:2px 0; }
+.search { margin:10px 0 0; }
+.list li { flex-direction:column; cursor:pointer; } .list li.planned { opacity:1; } .list li.planned .rowtop { opacity:.75; }
+.rowtop { display:flex; justify-content:space-between; gap:10px; align-items:center; } .amt { font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.badge { margin-left:8px; padding:1px 8px; border-radius:999px; border:1px solid var(--line); font-size:11px; } .badge.late { color:var(--out); border-color:var(--out); }
+.actions { display:flex; flex-direction:column; gap:8px; padding:10px 0 4px; } .actions .row button { flex:1; }
+button.danger { color:var(--out); border-color:var(--out); }
+.list li.open { background:color-mix(in srgb, var(--accent) 6%, transparent); }
+section h2 { text-transform:none; color:var(--muted); font-weight:600; margin:16px 0 0; }
+.field { display:flex; flex-direction:column; gap:6px; } .lbl { font-size:13px; color:var(--muted); }
+.pills { display:flex; flex-wrap:wrap; gap:6px; } .pills button { min-height:40px; border-radius:999px; padding:6px 14px; } .pills button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
