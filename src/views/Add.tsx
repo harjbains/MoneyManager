@@ -29,6 +29,7 @@ export function Add({ props, done, reload }: { props: Property[]; done: () => vo
     e.preventDefault()
     const a = Number(amount)
     if (!(a > 0)) { setMsg('Enter an amount above zero'); return }
+    if (source === 'property' && !propertyId) { setMsg('Choose which property this is for'); return }
     setBusy(true); setMsg('')
     const { error } = await supabase.from('fin_transactions').insert({
       txn_date: date, amount: a, direction, source, category, status, note,
@@ -57,7 +58,7 @@ export function Add({ props, done, reload }: { props: Property[]; done: () => vo
       </div>
       {source === 'property' && (
         <label>Property
-          <select value={propertyId} onChange={e => setPropertyId(e.target.value)}><option value="">All / not specific</option>{props.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
+          <select value={propertyId} onChange={e => setPropertyId(e.target.value)}><option value="">Choose…</option>{props.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
         </label>
       )}
       <div className="seg">
