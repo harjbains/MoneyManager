@@ -1,0 +1,33 @@
+﻿SELF EMPLOYMENT MTD BRIDGING TEMPLATE - ABRATAX ,,,,,,,,INSTRUCTIONS,
+Template version: SE-1.0.0 (read only - must be present),,,,,,,,,
+,,,,,,,,1),Add this tab to your excel business working file (your digital records)
+INCOME,AMOUNT (£),,,,,,,"2)
+","For each of the coloured boxes, create a formula link to the corresponding business box in your working file. Any nil values should be populated with a 0, or the cell left blank."
+Turnover / sales income,22418.07,,Cumulative income for the period being submitted,,,,,,
+Other business income,252.6,,,,,,,3),"Once complete, right click on the ""abratax_mtd_import"" tab at the bottom of this sheet and select ""Move or Copy..."""
+Tax taken off trading income,0,,,,,,,4),"Under the ""To Book"" dropdown, select ""(new book)"", press OK."
+,,,,,,,,5),"This tab will move to a new worksheet. Save this new worksheet as a CSV file (File -> Save as, file format = CSV ) and import it to AbraTax"
+SUMMARY EXPENSES,,,,,,,,,
+,AMOUNT (£),,,,,,,,
+Consolidated expenses,,,"If eligible for consolidated expenses, ignore full detail expense boxes below and fill in this single box",,,,,,
+,,,,,,,,,
+OR,,,,,,,,,
+,,,,,,,,,
+DETAILED EXPENSES,,,,,,,,,
+,ALLOWABLE EXPENSE,,,,DISALLOWABLE EXPENSE ,,,,
+,AMOUNT (£),,,,AMOUNT (£),,,,
+Cost of goods,0,,Direct costs of goods or materials bought and sold as part of your business.,,0,,The non-allowable portion of goods or materials costs (for example private use).,,
+Payments to subcontractors,0,,"Amounts paid to subcontractors (for example under CIS), before tax deductions.",,0,,Any subcontractor costs that are not allowable for tax purposes.,,
+Wages and staff costs,0,,"Gross wages, salaries, bonuses, employer NICs and pension contributions.",,0,,Staff costs that are not wholly and exclusively for business use.,,
+"Car, van, travel expenses",8041.5,,"Business mileage, fuel, vehicle running costs, public transport and accommodation for business travel.",,0,,Private or non-business portion of travel and vehicle costs.,,
+Premises running costs,0,,"Rent, utilities, business rates, insurance and other running costs for business premises.",,0,,Private or non-business use element of premises costs.,,
+Repairs and maintenance costs,0,,"Repairs and maintenance of business premises, vehicles or equipment (not improvements).",,0,,Repairs that relate to private use or capital improvements.,,
+"Office, stationery and admin costs",3796.28,,"Telephone, internet, stationery, software subscriptions and general office costs.",,0,,Office or admin costs not wholly for business use.,,
+Advertising and marketing,0,,"Advertising, website costs, listings and promotional expenses.",,0,,Advertising or promotion that is not allowable for tax purposes.,,
+Business entertainment,0,,Client entertainment costs (note: normally not allowable for tax).,,0,,Client entertainment costs (normally fully disallowed).,,
+Interest on bank and other loans,0,,"Interest on business loans, overdrafts or credit used for the business.",,0,,Interest relating to private or non-business borrowing.,,
+Finance charges,0,,"Bank charges, credit card fees and similar finance costs.",,0,,Bank or finance charges not incurred wholly for business use.,,
+Bad debts written off,0,,Trade debts that you do not expect to recover and have written off in this period.,,0,,Bad debts that do not meet HMRC conditions for relief.,,
+Professional fees,0,,"Accountancy, legal and other professional fees relating to the business.",,0,,Professional fees relating to private or capital matters.,,
+Depreciation,0,,Accounting depreciation of assets (note: not allowable for tax).,,0,,Depreciation is not allowable for tax (capital allowances are used instead).,,
+Other business expenses,1826.28,,Any other allowable business expenses not included above.,,0,,Any other expenses that are not allowable for tax purposes.,,

@@ -1,0 +1,31 @@
+﻿UK PROPERTY MTD BRIDGING TEMPLATE - ABRATAX,,,,,INSTRUCTIONS,
+Template version: UKP-1.1.0 (read only - must be present),,,,,1),Add this tab to your excel property business working file (your digital records)
+,,,,,"2)
+","For each of the coloured boxes, create a formula link to the corresponding box in your property business working file. Any nil values can be populated with a 0, or the cell left blank."
+INCOME,AMOUNT (£),,,,,
+Total rental income for the period,14500,,"Include all rents and rental receipts before expenses, not including rent-a-room income.",,3),"Once complete, right click on the ""abratax_mtd_import"" tab at the bottom of this sheet and select ""Move or Copy..."""
+Rent-a-Room income (if applicable),0,,Only complete if you are claiming Rent-a-Room relief.,,4),"Under the ""To Book"" dropdown, select ""(new book)"", press OK."
+Other rental income,0,,Any other income for services provided to tenants. ,,5),"This tab will move to a new worksheet. Save this new worksheet as a CSV file (File -> Save as, file format = CSV ) and import it to AbraTax"
+Premiums received for granting a lease,0,,Lump sums received for granting a lease.,,,
+Reverse premiums paid,0,,Amount paid by a landlord or outgoing tenant to induce a new tenant to enter into a leasehold agreement. ,,,
+Tax deducted at source,0,,"For example, tax deducted by letting agents or under withholding schemes.",,,
+,,,,,,
+SUMMARY EXPENSES,AMOUNT (£),,,,,
+Consolidated expenses,,,"If eligible for consolidated expenses, ignore full expense boxes below (under detailed expenses) and fill in this single box",,,
+Residential finance costs,,,The residential financial cost deductible from rental income (tax relief),,,
+Residential financial costs carried forward,,,Amount of residential financial costs carried forward.,,,
+Rent-a-room / amounts claimed,,,The amount of UK Furnished Holiday Lettings rent claimed.,,,
+,,,,,,
+OR,,,,,,
+,,,,,,
+DETAILED EXPENSES,AMOUNT (£),,,,,
+Repairs and maintenance,0,,Property repairs and maintenance.,,,
+Premises running costs,218.02,,"Rent, rates, insurance, ground rents and other costs.",,,
+Cost of services,0,,"Cost of services provided, including wages.",,,
+Professional fees,1390,,"Legal, management and other professional fees. ",,,
+Travel costs,0,,"Car, van and travel costs incurred in running a property business.",,,
+Other allowable property expenses,2872.36,,Other allowable property expenses.,,,
+Financial cost,0,,Loan interest and other financial costs.,,,
+Residential finance costs,6198.88,,The residential financial cost deductible from rental income (tax relief).,,,
+Residential financial costs carried forward,0,,Amount of residential financial costs carried forward.,,,
+Rent-a-room / amounts claimed,0,,The amount of UK Furnished Holiday Lettings rent claimed.,,,
